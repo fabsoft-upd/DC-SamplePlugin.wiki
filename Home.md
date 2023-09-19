@@ -7,7 +7,7 @@ The FabSoft Document Companion API allows plugins to automate and control how do
 **Requirements**
 
 * The API requires that the FabSoft Document Companion product is installed on your system. 
-  * [FabSoft DAD Product Page](https://www.fabsoft.com/document-capture/) and [Download Link](https://www.fabsoft.com/portal/customers-and-orders/downloads/)
+  * [FabSoft Document Companion Product Page] and [Download Link](https://www.fabsoft.com/portal/customers-and-orders/downloads/)
 * The FabSoft Document Companion product requires Windows 8, 8.1, 10, or 11.
 * The FabSoft Document Companion product requires a free 60 day evaluation or a license code.
 * <img src="images/warning_b_64.png" width="16" height="16"> Visual Studio must be run as an administrator with elevated rights. Otherwise, it may not have the required permissions to update the files in the FabSoft Document Companion Plugins folder. To launch it with elevated rights, right click on the Visual Studio shortcut, and select **Run as Administrator**.
