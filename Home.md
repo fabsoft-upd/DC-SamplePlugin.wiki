@@ -22,7 +22,7 @@ To begin using the API:
 5. Add the import statements for the namespaces that will be used.
    * `using Document_Companion.Api;`
 
-6. Specify that the new class that implements the API's **IPlugin** interface. For example, if the new class is named `NewPlugin`, the declaration would resemble:  
+6. Specify that the new class implements the API's **IPlugin** interface. For example, if the new class is named `NewPlugin`, the declaration would resemble:  
    * `public class NewPlugin : IPlugin`
 7. Begin configuring the required properties and methods to build the plugin. Refer to the detailed sections of the documentation for further details and examples.
 
