@@ -100,11 +100,11 @@ Note; Each function defined in the IPlugin interface is called only once, during
 
 This documentation will cover some of the methods available in the API. Using these capabilities, the API will allow you to:
 
-* [Create Action Buttons.](1.1 Create Action Buttons)
-* [Create Submit Buttons.](1.2 Create Submit Buttons)
-* [Create File Context Menu Entries.](1.3 Create File Context Menu Entries)
-* [Create Page Context Menu Entries.](1.4 Create Page Context Menu Entries)
-* [Create Settings Panels.](1.5 Create Settings Panels)
+* [Create Action Buttons.](1.1-Create-Action-Buttons)
+* [Create Submit Buttons.](1.2-Create-Submit-Buttons)
+* [Create File Context Menu Entries.](1.3-Create-File-Context-Menu-Entries)
+* [Create Page Context Menu Entries.](1.4-Create-Page-Context-Menu-Entries)
+* [Create Settings Panels.](1.5-Create-Settings-Panels)
 
 **Notes:**
 * All classes that implement the IPlugin interface from the API will attempt to be loaded by the product automatically.
