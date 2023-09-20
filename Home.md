@@ -25,6 +25,58 @@ To begin using the API:
 6. Specify that the new class that implements the API's **IPlugin** interface. For example, if the new class is named `NewPlugin`, the declaration would resemble:  
    * `public class NewPlugin : IPlugin`
 7. Begin configuring the required properties and methods to build the plugin. Refer to the detailed sections of the documentation for further details and examples.
+8. The void Initialize(IDocumentCompanion docComp) method of the IPlugin can be used to make requests to the Document Companion application. Storing the IDocumentCompanion as a private instance variable in your plugin will allow you to access it from any required events.
+ 
+# Available IDocumentCompanion properties
+
+* `string ApplicationVersion { get; }` - Provides the version of the Document Companion installation.
+* `string ApplicationPath { get; }` - Provides the path to the Document Companion UI executable.
+* `int ApplicationProcessId { get; }` - Provides the Process ID of the running application
+* `string ApplicationPackagePath { get; }` - Provides the Package Path (when available via the Microsoft Store)
+* `string ApplicationPackageFullName { get; }` - Provides the Package Full Name (when available via the Microsoft Store)
+* `string ApplicationPackageFamilyName { get; }` - Provides the Package Family Name (when available via the Microsoft Store)
+* `bool HasPendingChanges { get; }` - Provides information on whether the currently opened document has pending changes that have not been committed.
+* `bool HasUnsavedChanges { get; }` - Provides information on whether the currently opened document has unsaved changes.
+* `System.Windows.Window MainWindow { get; }` - Provides access to the main window of the application. This is helpful for several purposes, one being setting the owner of dialogs when they are displayed.
+
+# Available IDocumentCompanion methods
+
+* `bool ArgumentExists(string argumentName);` - Check if the specified argument was supplied when launching the application.
+* `string GetArgumentByName(string argumentName);` - Get the value of the specified argument if it was supplied when launching the application.
+* `void SaveOpenedDocumentAsPdf(Stream outputStream, bool rasterize = false);` - Saves the document as a PDF to the supplied Stream. The optional rasterize parameter can be used to force the PDF to contain a rasterized image (no vector data). 
+* `void SaveOpenedDocumentAsTiff(Stream outputStream);` - Saves the document as a TIFF to the supplied Stream. 
+* `System.Drawing.Image GetPageAsImage(int pageNumber);` - Gets an image of the specified page from the currently opened document.
+* `ImageSource GetPageAsImageSource(int pageNumber);` - Gets an ImageSource of the specified page from the currently opened document.
+* `string OcrPage(int pageNumber);` - Gets the OCR text from the specified page from the currently opened document.
+* `string OcrPage(int pageNumber, System.Drawing.RectangleF? areaInches = null);` - Gets the OCR text from the specified page and specified area (in inches) from the currently opened document.
+* `List<string> GetSelectedFilePaths();` - Gets the list of currently selected entries from the "Available Files" list.
+* `List<int> GetSelectedPageNumbers();` - Gets the list of currently selected page numbers from the "Pages" list. Note: They order of page numbers is not guaranteed to be in numerical order. Sort them if required.
+* `string GetOpenedDocumentName();` - Gets the name of the file of the currently opened document.
+* `string GetOpenedDocumentFilePath();` - Gets the file path of the currently opened document.
+* `int? GetOpenedDocumentPageCount();` - Gets the number of pages in currently opened document.
+* `void CloseDocument();` - Closes the currently opened document.
+* `void OpenDocument(string filePath);` - Opens an XPS document and loads all thumbnails.
+* `void BeginOpenDocument(string filePath);` - Opens an XPS document. Does not wait to load all thumbails.
+* `List<string> GetAvailableDocuments();` -  - Gets the list of file paths from the "Available Files" list.
+* `List<string> ImportDocuments(List<string> filePaths, bool deleteAfterImport);` - Imports any supported files to the "Available Files" list. Returns the list of imported XPS files (not available when the file is imported via printer). These XPS file paths can then be used with the OpenDocument(string filePath)` method.
+* `int? GetOpenedPageNumber();` - Gets the currently opened page number.
+* `void OpenPage(int pageNumber);` - Opens the specified page number from the currently opened document.
+
+* `bool TryGetSetting(string settingName, out string value);` - Reads a saved setting. Document Companion automatically reads these values from the registry. There are several overloads for other value types. Returns true if the value was successfully read. If required, a more complex setting can be serialized to a string.
+* - `bool TryGetSetting(string settingName, out int value);`
+* - `bool TryGetSetting(string settingName, out double value);`
+* - `bool TryGetSetting(string settingName, out decimal value);`
+* - `bool TryGetSetting(string settingName, out float value);`
+* - `bool TryGetSetting(string settingName, out long value);`
+* - `bool TryGetSetting(string settingName, out bool value);`
+
+* `void PutUserSetting(string settingName, string value);` - Stores a setting. Document Companion automatically stores these values in the registry. There are several overloads for other value types. If required, a more complex setting can be serialized to a string.
+* - `void PutUserSetting(string settingName, int value);`
+* - `void PutUserSetting(string settingName, double value);`
+* - `void PutUserSetting(string settingName, decimal value);`
+* - `void PutUserSetting(string settingName, float value);`
+* - `void PutUserSetting(string settingName, long value);`
+* - `void PutUserSetting(string settingName, bool value);`
 
 # API Samples
 
