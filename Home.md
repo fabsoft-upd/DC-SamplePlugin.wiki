@@ -28,7 +28,11 @@ To begin using the API:
 
 # IPlugin interface
 
-Note; Each function defined in the IPlugin interface is called only once, during the loading of the Document Companion application.
+
+**Notes:**
+* All classes that implement the IPlugin interface from the API will attempt to be loaded by the product automatically.
+  * Because of this, a single Class Library DLL can contain multiple implementations of the API.
+* Each function defined in the IPlugin interface is called only once, during the loading of the Document Companion application.
 
 * `void Initialize(IDocumentCompanion docComp);` - Initializes the plugin while providing access to an instance of the `IDocumentCompanion` interface. The IDocumentCompanion interface can be used to make requests to the Document Companion application. Storing the `IDocumentCompanion` as a private instance variable in your plugin will allow you to access it from any required events. More information on the `IDocumentCompanion` interface can be found below.
 * `List<SettingsPanel> GetSettingsMenuScreens();` - This function is used to provide any desired settings panels to the Document Companion application. The `SettingsPanel` class controls how the settings are displayed, saved, and validated.
@@ -105,9 +109,5 @@ This documentation will cover some of the methods available in the API. Using th
 * [Create File Context Menu Entries.](1.3-Create-File-Context-Menu-Entries)
 * [Create Page Context Menu Entries.](1.4-Create-Page-Context-Menu-Entries)
 * [Create Settings Panels.](1.5-Create-Settings-Panels)
-
-**Notes:**
-* All classes that implement the IPlugin interface from the API will attempt to be loaded by the product automatically.
-  * Because of this, a single Class Library DLL can contain multiple implementations of the API.
 
 
