@@ -25,7 +25,25 @@ To begin using the API:
 6. Specify that the new class that implements the API's **IPlugin** interface. For example, if the new class is named `NewPlugin`, the declaration would resemble:  
    * `public class NewPlugin : IPlugin`
 7. Begin configuring the required properties and methods to build the plugin. Refer to the detailed sections of the documentation for further details and examples.
-8. The void Initialize(IDocumentCompanion docComp) method of the IPlugin can be used to make requests to the Document Companion application. Storing the IDocumentCompanion as a private instance variable in your plugin will allow you to access it from any required events.
+
+# IPlugin interface
+
+Note; Each function defined in the IPlugin interface is called only once, during the loading of the Document Companion application.
+
+* `void Initialize(IDocumentCompanion docComp);` - Initializes the plugin while providing access to an instance of the `IDocumentCompanion` interface. The IDocumentCompanion interface can be used to make requests to the Document Companion application. Storing the `IDocumentCompanion` as a private instance variable in your plugin will allow you to access it from any required events. More information on the `IDocumentCompanion` interface can be found below.
+* `List<SettingsPanel> GetSettingsMenuScreens();` - This function is used to provide any desired settings panels to the Document Companion application. The `SettingsPanel` class controls how the settings are displayed, saved, and validated.
+* `List<MenuItem> GetSingleFileMenu();` - This function is used to provide a list of context menu items available when the user right clicks on an entry in the "Available Files" list while only 1 file is selected.
+* `List<MenuItem> GetMultiFileMenu();` - This function is used to provide a list of context menu items available when the user right clicks on an entry in the "Available Files" list while more than 1 file is selected.
+* `List<MenuItem> GetSinglePageMenu();` - This function is used to provide a list of context menu items available when the user right clicks on an entry in the "Pages" list while only 1 page is selected.
+* `List<MenuItem> GetMultiPageMenu();` - This function is used to provide a list of context menu items available when the user right clicks on an entry in the "Pages" list while more than 1 page is selected.
+* `List<ActionOptions> GetActionButtons();` - This function is used to provide a list of "Action" buttons that are available on the ribbon at the top of the screen. Actions may perform a process with or without a document open, and may not necessarily submit the document to a destination. There are several classes that inherit from the `ActionOptions` abstract class: 
+  * `SingleActionButton` - A simple button
+  * `DropDownActionButton` - A large button that displays a dropdown menu to select from. The large button displays the dropdown when clicked.
+  * `SplitActionButton` - A large button combined with a drop down menu to select from. The large button executes an action when clicked.
+* `List<ActionOptions> GetSubmitButtons();` - This function is used to provide a list of "Submit" buttons that are available on the ribbon at the top of the screen. Submit buttons may perform a process with or without a document open, and are typically used to submit the document to a destination. There are several classes that inherit from the `ActionOptions` abstract class: 
+  * `SingleActionButton` - A simple button
+  * `DropDownActionButton` - A large button that displays a dropdown menu to select from. The large button displays the dropdown when clicked.
+  * `SplitActionButton` - A large button combined with a drop down menu to select from. The large button executes an action when clicked.
  
 # Available IDocumentCompanion properties
 
@@ -57,26 +75,26 @@ To begin using the API:
 * `void CloseDocument();` - Closes the currently opened document.
 * `void OpenDocument(string filePath);` - Opens an XPS document and loads all thumbnails.
 * `void BeginOpenDocument(string filePath);` - Opens an XPS document. Does not wait to load all thumbails.
-* `List<string> GetAvailableDocuments();` -  - Gets the list of file paths from the "Available Files" list.
+* `List<string> GetAvailableDocuments();` - Gets the list of file paths from the "Available Files" list.
 * `List<string> ImportDocuments(List<string> filePaths, bool deleteAfterImport);` - Imports any supported files to the "Available Files" list. Returns the list of imported XPS files (not available when the file is imported via printer). These XPS file paths can then be used with the OpenDocument(string filePath)` method.
 * `int? GetOpenedPageNumber();` - Gets the currently opened page number.
 * `void OpenPage(int pageNumber);` - Opens the specified page number from the currently opened document.
 
 * `bool TryGetSetting(string settingName, out string value);` - Reads a saved setting. Document Companion automatically reads these values from the registry. There are several overloads for other value types. Returns true if the value was successfully read. If required, a more complex setting can be serialized to a string.
-* - `bool TryGetSetting(string settingName, out int value);`
-* - `bool TryGetSetting(string settingName, out double value);`
-* - `bool TryGetSetting(string settingName, out decimal value);`
-* - `bool TryGetSetting(string settingName, out float value);`
-* - `bool TryGetSetting(string settingName, out long value);`
-* - `bool TryGetSetting(string settingName, out bool value);`
+  * `bool TryGetSetting(string settingName, out int value);`
+  * `bool TryGetSetting(string settingName, out double value);`
+  * `bool TryGetSetting(string settingName, out decimal value);`
+  * `bool TryGetSetting(string settingName, out float value);`
+  * `bool TryGetSetting(string settingName, out long value);`
+  * `bool TryGetSetting(string settingName, out bool value);`
 
 * `void PutUserSetting(string settingName, string value);` - Stores a setting. Document Companion automatically stores these values in the registry. There are several overloads for other value types. If required, a more complex setting can be serialized to a string.
-* - `void PutUserSetting(string settingName, int value);`
-* - `void PutUserSetting(string settingName, double value);`
-* - `void PutUserSetting(string settingName, decimal value);`
-* - `void PutUserSetting(string settingName, float value);`
-* - `void PutUserSetting(string settingName, long value);`
-* - `void PutUserSetting(string settingName, bool value);`
+  * `void PutUserSetting(string settingName, int value);`
+  * `void PutUserSetting(string settingName, double value);`
+  * `void PutUserSetting(string settingName, decimal value);`
+  * `void PutUserSetting(string settingName, float value);`
+  * `void PutUserSetting(string settingName, long value);`
+  * `void PutUserSetting(string settingName, bool value);`
 
 # API Samples
 
